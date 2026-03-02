@@ -72,12 +72,6 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
         $this->savePriceProductDefault($priceProductStoreEntity);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param \Orm\Zed\PriceProduct\Persistence\SpyPriceProduct $productPriceEntity
-     *
-     * @return \Orm\Zed\PriceProduct\Persistence\SpyPriceProductStore
-     */
     protected function getPriceProductStoreEntityWithDefaultDimension(
         DataSetInterface $dataSet,
         SpyPriceProduct $productPriceEntity
@@ -111,11 +105,6 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
             ->addPriceProductDefault($priceProductDefaultEntity);
     }
 
-    /**
-     * @param \Orm\Zed\PriceProduct\Persistence\SpyPriceProductStore|null $priceProductStoreEntity
-     *
-     * @return \Orm\Zed\PriceProduct\Persistence\SpyPriceProductDefault
-     */
     protected function getPriceProductDefaultEntity(
         ?SpyPriceProductStore $priceProductStoreEntity
     ): SpyPriceProductDefault {
@@ -126,11 +115,6 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
         return new SpyPriceProductDefault();
     }
 
-    /**
-     * @param \Orm\Zed\PriceProduct\Persistence\SpyPriceProductStore $priceProductStoreEntity
-     *
-     * @return void
-     */
     protected function savePriceProductDefault(SpyPriceProductStore $priceProductStoreEntity): void
     {
         $priceProductDefaultEntity = $priceProductStoreEntity->getPriceProductDefaults()->getFirst();

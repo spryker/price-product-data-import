@@ -46,41 +46,26 @@ class PriceProductDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAbstractSkuToIdProductAbstractStep(): DataImportStepInterface
     {
         return new AbstractSkuToIdProductAbstractStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createConcreteSkuToIdProductStep(): DataImportStepInterface
     {
         return new ConcreteSkuToIdProductStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createStoreToIdStoreStep(): DataImportStepInterface
     {
         return new StoreToIdStoreStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCurrencyToIdCurrencyStep(): DataImportStepInterface
     {
         return new CurrencyToIdCurrencyStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createPreparePriceDataStep(): DataImportStepInterface
     {
         return new PreparePriceDataStep(
@@ -89,17 +74,11 @@ class PriceProductDataImportBusinessFactory extends DataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductDataImport\Dependency\Facade\PriceProductDataImportToPriceProductFacadeInterface
-     */
     public function getPriceProductFacade(): PriceProductDataImportToPriceProductFacadeInterface
     {
         return $this->getProvidedDependency(PriceProductDataImportDependencyProvider::FACADE_PRICE_PRODUCT);
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductDataImport\Dependency\Service\PriceProductDataImportToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): PriceProductDataImportToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(PriceProductDataImportDependencyProvider::SERVICE_UTIL_ENCODING);

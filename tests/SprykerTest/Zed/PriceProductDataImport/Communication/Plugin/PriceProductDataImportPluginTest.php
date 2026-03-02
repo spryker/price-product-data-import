@@ -42,9 +42,6 @@ class PriceProductDataImportPluginTest extends Unit
      */
     protected static $neededDataAdded = false;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -80,9 +77,6 @@ class PriceProductDataImportPluginTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsPriceProduct(): void
     {
         $this->tester->ensureDatabaseTableIsEmpty();
@@ -101,26 +95,17 @@ class PriceProductDataImportPluginTest extends Unit
         $this->tester->assertDatabaseTableContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         $priceProductDataImportPlugin = new PriceProductDataImportPlugin();
         $this->assertSame(PriceProductDataImportConfig::IMPORT_TYPE_PRODUCT_PRICE, $priceProductDataImportPlugin->getImportType());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Dependency\Plugin\DataImportPluginInterface
-     */
     protected function createPriceProductDataImportPlugin(): DataImportPluginInterface
     {
         return (new PriceProductDataImportPlugin())->setFacade($this->getPriceProductDataImportFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductDataImport\Business\PriceProductDataImportFacadeInterface
-     */
     protected function getPriceProductDataImportFacade(): PriceProductDataImportFacadeInterface
     {
         return (new PriceProductDataImportFacade())->setFactory($this->createPriceProductDataImportBusinessFactoryMock());
@@ -161,17 +146,11 @@ class PriceProductDataImportPluginTest extends Unit
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductDataImport\Business\PriceProductDataImportBusinessFactory
-     */
     protected function getOriginalPriceProductDataImportBusinessFactory(): PriceProductDataImportBusinessFactory
     {
         return new PriceProductDataImportBusinessFactory();
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductDataImport\PriceProductDataImportConfig
-     */
     protected function getPriceProductDataImportConfig(): PriceProductDataImportConfig
     {
         return new PriceProductDataImportConfig();

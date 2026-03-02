@@ -22,11 +22,6 @@ class PriceProductDataImportToPriceProductFacadeBridge implements PriceProductDa
         $this->priceProductFacade = $priceProductFacade;
     }
 
-    /**
-     * @param array $priceData
-     *
-     * @return string
-     */
     public function generatePriceDataChecksum(array $priceData): string
     {
         return $this->priceProductFacade->generatePriceDataChecksum($priceData);

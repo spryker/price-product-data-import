@@ -9,10 +9,5 @@ namespace Spryker\Zed\PriceProductDataImport\Dependency\Facade;
 
 interface PriceProductDataImportToPriceProductFacadeInterface
 {
-    /**
-     * @param array $priceData
-     *
-     * @return string
-     */
     public function generatePriceDataChecksum(array $priceData): string;
 }

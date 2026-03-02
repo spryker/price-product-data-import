@@ -14,37 +14,22 @@ use Propel\Runtime\Map\RelationMap;
 
 class PriceProductDataImportHelper extends Module
 {
-    /**
-     * @return void
-     */
     public function ensureDatabaseTableIsEmpty(): void
     {
         $this->cleanTableRelations($this->getPriceProductStoreQuery());
     }
 
-    /**
-     * @return void
-     */
     public function assertDatabaseTableContainsData(): void
     {
         $priceProductQuery = $this->getPriceProductStoreQuery();
         $this->assertTrue($priceProductQuery->exists(), 'Expected at least one entry in the database table but database table is empty.');
     }
 
-    /**
-     * @return \Orm\Zed\PriceProduct\Persistence\SpyPriceProductStoreQuery
-     */
     protected function getPriceProductStoreQuery(): SpyPriceProductStoreQuery
     {
         return SpyPriceProductStoreQuery::create();
     }
 
-    /**
-     * @param \Propel\Runtime\ActiveQuery\ModelCriteria $query
-     * @param array $processedEntities
-     *
-     * @return void
-     */
     protected function cleanTableRelations(ModelCriteria $query, array $processedEntities = []): void
     {
         $relations = $query->getTableMap()->getRelations();

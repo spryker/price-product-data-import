@@ -36,10 +36,6 @@ class PreparePriceDataStep implements DataImportStepInterface
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\PriceProductDataImport\Dependency\Facade\PriceProductDataImportToPriceProductFacadeInterface $priceProductFacade
-     * @param \Spryker\Zed\PriceProductDataImport\Dependency\Service\PriceProductDataImportToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(
         PriceProductDataImportToPriceProductFacadeInterface $priceProductFacade,
         PriceProductDataImportToUtilEncodingServiceInterface $utilEncodingService
@@ -68,11 +64,6 @@ class PreparePriceDataStep implements DataImportStepInterface
             ->generatePriceDataChecksum($priceData);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function preparePriceDataKeysCache(DataSetInterface $dataSet): void
     {
         if ($this->isDataKeysCachePrepared) {
@@ -109,11 +100,6 @@ class PreparePriceDataStep implements DataImportStepInterface
         return $keyParts[1];
     }
 
-    /**
-     * @param string $key
-     *
-     * @return bool
-     */
     protected function isPriceDataKey(string $key): bool
     {
         return mb_strpos($key, PriceProductDataSet::KEY_PRICE_DATA_PREFIX) === 0;
@@ -139,13 +125,6 @@ class PreparePriceDataStep implements DataImportStepInterface
         return $priceData;
     }
 
-    /**
-     * @param array $priceData
-     * @param string $key
-     * @param string $value
-     *
-     * @return array
-     */
     protected function addPriceDataValue(array $priceData, string $key, string $value): array
     {
         if (!$value) {
