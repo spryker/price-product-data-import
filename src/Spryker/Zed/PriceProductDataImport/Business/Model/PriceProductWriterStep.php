@@ -13,6 +13,7 @@ use Orm\Zed\PriceProduct\Persistence\SpyPriceProductDefault;
 use Orm\Zed\PriceProduct\Persistence\SpyPriceProductQuery;
 use Orm\Zed\PriceProduct\Persistence\SpyPriceProductStore;
 use Orm\Zed\PriceProduct\Persistence\SpyPriceProductStoreQuery;
+use Orm\Zed\PriceProduct\Persistence\SpyPriceType;
 use Orm\Zed\PriceProduct\Persistence\SpyPriceTypeQuery;
 use Spryker\Zed\DataImport\Business\Exception\DataKeyNotFoundInDataSetException;
 use Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface;
@@ -25,6 +26,20 @@ use Spryker\Zed\Product\Dependency\ProductEvents;
 class PriceProductWriterStep extends PublishAwareStep implements DataImportStepInterface
 {
     /**
+     * Price type ids by name, read once per import run instead of once per row.
+     *
+     * @var array<string, int>
+     */
+    protected array $idPriceTypeCache = [];
+
+    /**
+     * Price types this run created. Their ids are not cached: the creating transaction can still be rolled back.
+     *
+     * @var array<string, bool>
+     */
+    protected array $createdPriceTypeNames = [];
+
+    /**
      * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
      *
      * @throws \Spryker\Zed\DataImport\Business\Exception\DataKeyNotFoundInDataSetException
@@ -33,17 +48,8 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
      */
     public function execute(DataSetInterface $dataSet): void
     {
-        $priceTypeEntity = SpyPriceTypeQuery::create()
-            ->filterByName($dataSet[PriceProductDataSet::KEY_PRICE_TYPE])
-            ->findOneOrCreate();
-
-        if ($priceTypeEntity->isNew() || $priceTypeEntity->isModified()) {
-            $priceTypeEntity->setPriceModeConfiguration(SpyPriceTypeTableMap::COL_PRICE_MODE_CONFIGURATION_BOTH);
-            $priceTypeEntity->save();
-        }
-
         $priceProductQuery = SpyPriceProductQuery::create();
-        $priceProductQuery->filterByFkPriceType($priceTypeEntity->getIdPriceType());
+        $priceProductQuery->filterByFkPriceType($this->getIdPriceType($dataSet[PriceProductDataSet::KEY_PRICE_TYPE]));
 
         if (empty($dataSet[PriceProductDataSet::KEY_ABSTRACT_SKU]) && empty($dataSet[PriceProductDataSet::KEY_CONCRETE_SKU])) {
             throw new DataKeyNotFoundInDataSetException(sprintf(
@@ -70,6 +76,36 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
         $priceProductStoreEntity->save();
 
         $this->savePriceProductDefault($priceProductStoreEntity);
+    }
+
+    protected function getIdPriceType(string $priceTypeName): int
+    {
+        if (isset($this->idPriceTypeCache[$priceTypeName])) {
+            return $this->idPriceTypeCache[$priceTypeName];
+        }
+
+        $priceTypeEntity = $this->findOrCreatePriceTypeEntity($priceTypeName);
+
+        if ($priceTypeEntity->isNew() || $priceTypeEntity->isModified()) {
+            $priceTypeEntity->setPriceModeConfiguration(SpyPriceTypeTableMap::COL_PRICE_MODE_CONFIGURATION_BOTH);
+            $priceTypeEntity->save();
+            $this->createdPriceTypeNames[$priceTypeName] = true;
+        }
+
+        $idPriceType = $priceTypeEntity->getIdPriceType();
+
+        if (!isset($this->createdPriceTypeNames[$priceTypeName])) {
+            $this->idPriceTypeCache[$priceTypeName] = $idPriceType;
+        }
+
+        return $idPriceType;
+    }
+
+    protected function findOrCreatePriceTypeEntity(string $priceTypeName): SpyPriceType
+    {
+        return SpyPriceTypeQuery::create()
+            ->filterByName($priceTypeName)
+            ->findOneOrCreate();
     }
 
     protected function getPriceProductStoreEntityWithDefaultDimension(

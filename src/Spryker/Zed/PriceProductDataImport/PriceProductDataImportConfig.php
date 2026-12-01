@@ -20,6 +20,11 @@ class PriceProductDataImportConfig extends DataImportConfig
     public const IMPORT_TYPE_PRODUCT_PRICE = 'product-price';
 
     /**
+     * @var int
+     */
+    protected const PRICE_PRODUCT_DATA_IMPORT_BULK_SIZE = 1000;
+
+    /**
      * @api
      *
      * @return \Generated\Shared\Transfer\DataImporterConfigurationTransfer
@@ -29,6 +34,20 @@ class PriceProductDataImportConfig extends DataImportConfig
         $moduleDataImportDirectory = $this->getModuleRoot() . 'data' . DIRECTORY_SEPARATOR . 'import' . DIRECTORY_SEPARATOR;
 
         return $this->buildImporterConfiguration($moduleDataImportDirectory . 'product_price.csv', static::IMPORT_TYPE_PRODUCT_PRICE);
+    }
+
+    /**
+     * Specification:
+     * - Returns the number of data sets the price product import writes in one database transaction.
+     * - Return `null` to commit after every data set.
+     *
+     * @api
+     *
+     * @return int|null
+     */
+    public function getPriceProductDataImportBulkSize(): ?int
+    {
+        return static::PRICE_PRODUCT_DATA_IMPORT_BULK_SIZE;
     }
 
     protected function getModuleRoot(): string

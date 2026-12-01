@@ -33,7 +33,7 @@ class PriceProductDataImportBusinessFactory extends DataImportBusinessFactory
     {
         $dataImporter = $this->getCsvDataImporterFromConfig($this->getConfig()->getPriceProductDataImporterConfiguration());
 
-        $dataSetStepBroker = $this->createTransactionAwareDataSetStepBroker();
+        $dataSetStepBroker = $this->createTransactionAwareDataSetStepBroker($this->getConfig()->getPriceProductDataImportBulkSize());
         $dataSetStepBroker->addStep($this->createAbstractSkuToIdProductAbstractStep());
         $dataSetStepBroker->addStep($this->createConcreteSkuToIdProductStep());
         $dataSetStepBroker->addStep($this->createStoreToIdStoreStep());

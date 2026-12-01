@@ -12,6 +12,14 @@ coverage:
     whitelist: { include: ['../../../../src/*'] }
 
 suites:
+    Business:
+        path: Business
+        actor: PriceProductDataImportBusinessTester
+        modules:
+            enabled:
+                - Asserts
+                - \SprykerTest\Shared\Testify\Helper\Environment
+
     Communication:
         path: Communication
         actor: PriceProductDataImportCommunicationTester
